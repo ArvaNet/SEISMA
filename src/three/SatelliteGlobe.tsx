@@ -59,9 +59,11 @@ const ATMO_FRAG = /* glsl */ `
 `
 
 export function SatelliteGlobe() {
+  // BASE_URL keeps these resolvable when the app is served from a subpath
+  // (e.g. a GitHub Pages project site at /seisma/).
   const [dayMap, nightMap] = useTexture([
-    '/textures/earth-day.jpg',
-    '/textures/earth-night.png',
+    `${import.meta.env.BASE_URL}textures/earth-day.jpg`,
+    `${import.meta.env.BASE_URL}textures/earth-night.png`,
   ])
   const matRef = useRef<THREE.ShaderMaterial>(null)
   const sunVec = useRef(new THREE.Vector3(1, 0, 0))

@@ -4,6 +4,9 @@ import tailwindcss from '@tailwindcss/vite'
 
 // https://vite.dev/config/
 export default defineConfig({
+  // Relative base so the build works both at a domain root and under a
+  // GitHub Pages project path like /seisma/.
+  base: './',
   plugins: [react(), tailwindcss()],
   server: {
     host: true,
