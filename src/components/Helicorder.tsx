@@ -187,10 +187,13 @@ export function Helicorder({ quakes, now, windowMs, lastEventTime, reducedMotion
       draw()
     }
 
-    draw()
     let interval: ReturnType<typeof setInterval> | undefined
-    if (reducedMotion) interval = setInterval(draw, 2000)
-    else raf = requestAnimationFrame(loop)
+    if (reducedMotion) {
+      draw() // paint once now; the interval only repaints every 2s
+      interval = setInterval(draw, 2000)
+    } else {
+      raf = requestAnimationFrame(loop) // first frame draws immediately (lastFrame = 0)
+    }
 
     return () => {
       disposed = true

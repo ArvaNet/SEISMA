@@ -2,6 +2,8 @@
 
 A 3D globe that plots earthquakes in real time from the USGS feed, with live ISS tracking on top. It runs entirely in the browser and needs no API keys.
 
+Live demo: https://arvanet.github.io/SEISMA/
+
 ![SEISMA](./seisma-hero.png)
 
 ## What it does
